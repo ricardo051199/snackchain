@@ -39,7 +39,7 @@ public fun createCard(owner: String, balance: u64, ctx: &mut TxContext) {
         owner,
         balance
     };
-    transfer::transfer(user, tx_context::sender(ctx));
+    transfer::transfer(card, tx_context::sender(ctx));
 }
 
 public fun addFounds(amount: u64, card: &mut SnackCard) {
@@ -53,12 +53,12 @@ public fun createMachine(ctx: &mut TxContext) {
         snacks: vector[],
         balance: 0
     };
-    transfer::transfer(user, tx_context::sender(ctx));
+    transfer::transfer(machine, tx_context::sender(ctx));
 }
 
 public fun addProduct(name: String, price: u64, stock: u64, machine: &mut VendingMachine) {
     let product = Product {
-        code: vector::length(&mi_vector) + 1,
+        code: vector::length(&machine.snacks) + 1,
         name: name,
         price: price,
         stock: stock
@@ -66,13 +66,13 @@ public fun addProduct(name: String, price: u64, stock: u64, machine: &mut Vendin
     machine.snacks.push_back(product);
 }
 
-public fun getProduct(code: u64, machine: &mut VendingMachine): Product {
+public fun getProduct(code: u64, machine: &VendingMachine): &Product {
     assert!(code <= vector::length(&machine.snacks) && code > 0, EProductNotFound);
-    return vector::borrow(machine.snacks, code - 1);
+    vector::borrow(&machine.snacks, code - 1)
 }
 
-public fun getProducts(machine: &mut VendingMachine): vector<Product> {
-    return machine.snacks;
+public fun getProducts(machine: &VendingMachine): &vector<Product> {
+    &machine.snacks
 }
 
 public fun buyProduct(code: u64, card: &mut SnackCard, machine: &mut VendingMachine) {
