@@ -3,6 +3,7 @@ module snack_chain::snack_chain;
 use std::string::String;
 
 ////////////////////////////////// MSG. ERROR //////////////////////////////////
+
 #[error]
 const EProductNotFound: vector<u8> = b"No se encontro el producto";
 
@@ -13,6 +14,7 @@ const ESoldOut: vector<u8> = b"Producto agotado";
 const EInsufficientFunds: vector<u8> = b"Fondos insuficientes";
 
 ////////////////////////////////// STRUCTURES //////////////////////////////////
+
 public struct SnackCard has key, store {
     id: UID,
     owner: String,
@@ -33,6 +35,7 @@ public struct Product has store {
 }
 
 ////////////////////////////////// CARD FUNCTIONS //////////////////////////////////
+
 public fun createCard(owner: String, balance: u64, ctx: &mut TxContext) {
     let card = SnackCard {
         id: object::new(ctx),
@@ -47,12 +50,14 @@ public fun addFounds(amount: u64, card: &mut SnackCard) {
 }
 
 ////////////////////////////////// MACHINE FUNCTIONS //////////////////////////////////
+
 public fun createMachine(ctx: &mut TxContext) {
     let machine = VendingMachine {
         id: object::new(ctx),
         snacks: vector[],
         balance: 0
     };
+    
     transfer::transfer(machine, tx_context::sender(ctx));
 }
 
@@ -63,11 +68,13 @@ public fun addProduct(name: String, price: u64, stock: u64, machine: &mut Vendin
         price: price,
         stock: stock
     };
+
     machine.snacks.push_back(product);
 }
 
 public fun getProduct(code: u64, machine: &VendingMachine): &Product {
-    assert!(code <= vector::length(&machine.snacks) && code > 0, EProductNotFound);
+    assert!(productExists(code, &machine.snacks), EProductNotFound);
+
     vector::borrow(&machine.snacks, code - 1)
 }
 
@@ -75,8 +82,12 @@ public fun getProducts(machine: &VendingMachine): &vector<Product> {
     &machine.snacks
 }
 
+public fun productExists(code: u64, snacks: &vector<Product>): bool {
+    code <= vector::length(snacks) && code > 0
+}
+
 public fun buyProduct(code: u64, card: &mut SnackCard, machine: &mut VendingMachine) {
-    assert!(code <= vector::length(&machine.snacks) && code > 0, EProductNotFound);
+    assert!(productExists(code, &machine.snacks), EProductNotFound);
     
     let product = vector::borrow_mut(&mut machine.snacks, code - 1);
 

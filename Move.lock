@@ -51,6 +51,12 @@ flavor = "sui"
 
 [env.devnet]
 chain-id = "4c78adac"
-original-published-id = "0x2cb625e848d31e812392e538fa4cb1374fab8e00ed7f1ac32a7c0d278ff2b2f0"
-latest-published-id = "0x2cb625e848d31e812392e538fa4cb1374fab8e00ed7f1ac32a7c0d278ff2b2f0"
+original-published-id = "0x15668a6a7f3ab8ae6ca62dbc3083429bc1389fd259f4153c86433a9d0cc60427"
+latest-published-id = "0x15668a6a7f3ab8ae6ca62dbc3083429bc1389fd259f4153c86433a9d0cc60427"
+published-version = "1"
+
+[env.mainnet]
+chain-id = "35834a8a"
+original-published-id = "0x669e37b374f7b83381de32f6db3425c294e72648842b4591dcca4c22214c3ebd"
+latest-published-id = "0x669e37b374f7b83381de32f6db3425c294e72648842b4591dcca4c22214c3ebd"
 published-version = "1"
